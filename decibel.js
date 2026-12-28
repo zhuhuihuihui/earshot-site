@@ -35,6 +35,20 @@
   root.Decibel = api;
 
   // ---------- UI ----------
+  // UI strings keyed by <html lang>; English fallback. band() above stays English (shared with tests and the app's bands).
+  var STR = {
+    en: { bands: {}, approx: ' (approximate)', input: 'Input ', plus: ' dBFS + offset ', noMic: 'This browser has no microphone access. Try Safari or Chrome over https.', asking: 'Asking for the microphone…', stop: 'Stop', start: 'Start meter', measuring: 'Measuring. Readings are approximate.', blocked: 'Microphone access was blocked. Allow the microphone for this site in your browser settings, then tap Start again.', failed: 'Could not open the microphone', stopped: 'Stopped. The microphone is off.' },
+    de: { bands: { 'Quiet': 'Leise', 'Moderate': 'Mäßig', 'Loud': 'Laut', 'Harmful over time': 'Auf Dauer schädlich', 'Dangerous': 'Gefährlich' }, approx: ' (ungefähr)', input: 'Eingang ', plus: ' dBFS + Offset ', noMic: 'Dieser Browser hat keinen Mikrofonzugriff. Versuchen Sie Safari oder Chrome über https.', asking: 'Mikrofon wird angefragt…', stop: 'Stopp', start: 'Messung starten', measuring: 'Messung läuft. Die Werte sind ungefähr.', blocked: 'Der Mikrofonzugriff wurde blockiert. Erlauben Sie das Mikrofon für diese Seite in den Browser-Einstellungen und tippen Sie erneut auf Start.', failed: 'Das Mikrofon konnte nicht geöffnet werden', stopped: 'Gestoppt. Das Mikrofon ist aus.' },
+    es: { bands: { 'Quiet': 'Silencioso', 'Moderate': 'Moderado', 'Loud': 'Fuerte', 'Harmful over time': 'Dañino con el tiempo', 'Dangerous': 'Peligroso' }, approx: ' (aproximado)', input: 'Entrada ', plus: ' dBFS + ajuste ', noMic: 'Este navegador no tiene acceso al micrófono. Pruebe Safari o Chrome con https.', asking: 'Pidiendo el micrófono…', stop: 'Detener', start: 'Iniciar medidor', measuring: 'Midiendo. Las lecturas son aproximadas.', blocked: 'Se bloqueó el acceso al micrófono. Permita el micrófono para este sitio en los ajustes del navegador y vuelva a pulsar Iniciar.', failed: 'No se pudo abrir el micrófono', stopped: 'Detenido. El micrófono está apagado.' },
+    fr: { bands: { 'Quiet': 'Calme', 'Moderate': 'Modéré', 'Loud': 'Fort', 'Harmful over time': 'Nocif à la longue', 'Dangerous': 'Dangereux' }, approx: ' (approximatif)', input: 'Entrée ', plus: ' dBFS + décalage ', noMic: 'Ce navigateur n’a pas accès au micro. Essayez Safari ou Chrome en https.', asking: 'Demande d’accès au micro…', stop: 'Arrêter', start: 'Lancer la mesure', measuring: 'Mesure en cours. Les valeurs sont approximatives.', blocked: 'L’accès au micro a été bloqué. Autorisez le micro pour ce site dans les réglages du navigateur, puis touchez de nouveau Lancer.', failed: 'Impossible d’ouvrir le micro', stopped: 'Arrêté. Le micro est coupé.' },
+    ja: { bands: { 'Quiet': '静か', 'Moderate': '普通', 'Loud': 'うるさい', 'Harmful over time': '長時間で有害', 'Dangerous': '危険' }, approx: '（目安）', input: '入力 ', plus: ' dBFS + オフセット ', noMic: 'このブラウザはマイクにアクセスできません。https で Safari か Chrome をお試しください。', asking: 'マイクの許可を求めています…', stop: '停止', start: '測定を開始', measuring: '測定中。数値は目安です。', blocked: 'マイクへのアクセスがブロックされました。ブラウザの設定でこのサイトのマイクを許可してから、もう一度「開始」をタップしてください。', failed: 'マイクを開けませんでした', stopped: '停止しました。マイクはオフです。' },
+    ko: { bands: { 'Quiet': '조용함', 'Moderate': '보통', 'Loud': '시끄러움', 'Harmful over time': '오래 들으면 해로움', 'Dangerous': '위험' }, approx: ' (대략)', input: '입력 ', plus: ' dBFS + 오프셋 ', noMic: '이 브라우저는 마이크에 접근할 수 없습니다. https로 Safari나 Chrome을 사용해 보세요.', asking: '마이크 권한을 요청하는 중…', stop: '중지', start: '측정 시작', measuring: '측정 중. 측정값은 대략적인 값입니다.', blocked: '마이크 접근이 차단되었습니다. 브라우저 설정에서 이 사이트의 마이크를 허용한 뒤 다시 시작을 누르세요.', failed: '마이크를 열 수 없습니다', stopped: '중지됨. 마이크가 꺼졌습니다.' },
+    'zh-Hans': { bands: { 'Quiet': '安静', 'Moderate': '适中', 'Loud': '吵闹', 'Harmful over time': '长时间有害', 'Dangerous': '危险' }, approx: '（近似值）', input: '输入 ', plus: ' dBFS + 偏移 ', noMic: '此浏览器无法使用麦克风。请通过 https 使用 Safari 或 Chrome。', asking: '正在请求麦克风权限…', stop: '停止', start: '开始测量', measuring: '正在测量，读数为近似值。', blocked: '麦克风权限被拒绝。请在浏览器设置中允许本网站使用麦克风，然后再点“开始”。', failed: '无法打开麦克风', stopped: '已停止，麦克风已关闭。' },
+    'zh-Hant': { bands: { 'Quiet': '安靜', 'Moderate': '適中', 'Loud': '吵鬧', 'Harmful over time': '長時間有害', 'Dangerous': '危險' }, approx: '（近似值）', input: '輸入 ', plus: ' dBFS + 偏移 ', noMic: '此瀏覽器無法使用麥克風。請透過 https 使用 Safari 或 Chrome。', asking: '正在要求麥克風權限…', stop: '停止', start: '開始測量', measuring: '正在測量，讀數為近似值。', blocked: '麥克風權限遭到封鎖。請在瀏覽器設定中允許本網站使用麥克風，然後再點「開始」。', failed: '無法開啟麥克風', stopped: '已停止，麥克風已關閉。' }
+  };
+  var htmlLang = (document.documentElement.lang || 'en');
+  var T = STR[htmlLang] || STR[htmlLang.split('-')[0]] || STR.en;
+  function bandLabel(db) { var b = band(db); return T.bands[b] || b; }
   var $ = function (id) { return document.getElementById(id); };
   var ctx = null, stream = null, an = null, spec = null, tables = {}, timer = 0, lastT = 0, warmUntil = 0;
   var level = null, min = Infinity, max = -Infinity, leqSum = 0, leqN = 0;
@@ -50,10 +64,10 @@
     $('unit').textContent = unit;
     $('min').textContent = fmt(min); $('avg').textContent = leqN ? fmt(10 * Math.log10(leqSum / leqN)) : '–'; $('max').textContent = fmt(max);
     if (db == null) { $('band').textContent = ''; $('bar').style.width = '0%'; $('dbfs').textContent = ''; return; }
-    $('band').textContent = band(db) + ' (approximate)';
+    $('band').textContent = bandLabel(db) + T.approx;
     $('bar').style.width = Math.max(0, Math.min(100, (db - 20) / 100 * 100)) + '%';
     $('bar').className = 'fill b' + (db < 55 ? 0 : db < 70 ? 1 : db < 85 ? 2 : db < 100 ? 3 : 4);
-    $('dbfs').textContent = 'Input ' + fmt(db - opts.offset) + ' dBFS + offset ' + opts.offset + ' dB';
+    $('dbfs').textContent = T.input + fmt(db - opts.offset) + T.plus + opts.offset + ' dB';
   }
 
   function tick() {
@@ -72,23 +86,23 @@
 
   function start() {
     if (stream) { stop(); return; }
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $('status').innerHTML = '<span class="err">This browser has no microphone access. Try Safari or Chrome over https.</span>'; return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $('status').innerHTML = '<span class="err">' + T.noMic + '</span>'; return; }
     var AC = window.AudioContext || window.webkitAudioContext; ctx = ctx || new AC(); if (ctx.resume) ctx.resume();
-    $('status').textContent = 'Asking for the microphone…';
+    $('status').textContent = T.asking;
     navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (s) {
       stream = s; an = ctx.createAnalyser(); an.fftSize = 4096; an.smoothingTimeConstant = 0;
       ctx.createMediaStreamSource(s).connect(an); spec = new Float32Array(an.frequencyBinCount); tables = {};
       resetStats(); lastT = 0; warmUntil = performance.now() + 500; timer = setInterval(tick, 50);
-      $('start').textContent = 'Stop'; $('start').setAttribute('aria-pressed', 'true');
-      $('status').textContent = 'Measuring. Readings are approximate.';
+      $('start').textContent = T.stop; $('start').setAttribute('aria-pressed', 'true');
+      $('status').textContent = T.measuring;
     }).catch(function (err) {
-      var msg = (err && err.name === 'NotAllowedError') ? 'Microphone access was blocked. Allow the microphone for this site in your browser settings, then tap Start again.' : 'Could not open the microphone (' + (err && err.name || 'error') + ').';
+      var msg = (err && err.name === 'NotAllowedError') ? T.blocked : T.failed + ' (' + (err && err.name || 'error') + ').';
       $('status').innerHTML = '<span class="err">' + msg + '</span>';
     });
   }
   function stop() {
     clearInterval(timer); if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); stream = null;
-    $('start').textContent = 'Start meter'; $('start').setAttribute('aria-pressed', 'false'); $('status').textContent = 'Stopped. The microphone is off.';
+    $('start').textContent = T.start; $('start').setAttribute('aria-pressed', 'false'); $('status').textContent = T.stopped;
   }
   function setOffset(v) { opts.offset = clampOffset(v); $('off').value = opts.offset; $('offn').value = opts.offset; save(); }
 
